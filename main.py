@@ -1,16 +1,21 @@
-import os
+# SPDX-License-Identifier: MIT
+"""Session expired: a one-line entry."""
 
-TEXT = 'Your session has expired — and so has the version of you that still remembered the password.'
+from pathlib import Path
+
+LINE = (
+    "Your session has expired — and so has the version of you "
+    "that still remembered the password."
+)
+TARGET = Path("/output") / "entry.txt"
 
 
-def main() -> None:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(TEXT + "\n")
-    print(path)
+def run(target: Path = TARGET) -> None:
+    """Save the line to *target*, creating its folder, then print it."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(f"{LINE}\n", encoding="utf-8")
+    print(LINE)
 
 
 if __name__ == "__main__":
-    main()
+    run()
