@@ -4,8 +4,8 @@
 from pathlib import Path
 
 LINE = (
-    "Your session has expired — and so has the version of you "
-    "that still remembered the password."
+    "Your session has expired. So has the draft you swore you'd saved, "
+    "the tab you needed, and the password you only ever typed on this computer."
 )
 TARGET = Path("/output") / "entry.txt"
 
